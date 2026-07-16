@@ -83,7 +83,7 @@ action:
             target:
               entity_id: !input light
             data:
-              brightness: 254
+              brightness: 128
               color_temp_kelvin: 2800
 
       # Short-Press on the dim-up button.
@@ -95,7 +95,7 @@ action:
             target:
               entity_id: !input light
             data:
-              brightness_step_pct: 20
+              brightness_step_pct: 10
               transition: "{{ (var_speed / 1000)|float }}"
 
       # Long-Press on the dim-up button.
@@ -124,7 +124,7 @@ action:
             target:
               entity_id: !input light
             data:
-              brightness_step_pct: -20
+              brightness_step_pct: -10
               transition: "{{ (var_speed / 1000)|float }}"
 
       # Long-Press on the dim-down button.
@@ -156,10 +156,10 @@ action:
               entity_id: !input light
             data:
               color_temp_kelvin: >-
-                {% if state_attr(var_light, "color_temp_kelvin") + 75 > 4000 %}
+                {% if state_attr(var_light, "color_temp_kelvin") + 200 > 4000 %}
                   {{ 4000 }}
                 {% else %}
-                  {{ state_attr(var_light, "color_temp_kelvin") + 75 }}
+                  {{ state_attr(var_light, "color_temp_kelvin") + 200 }}
                 {% endif %}
               transition: "{{ (var_speed / 1000)|float }}"
 
@@ -178,10 +178,10 @@ action:
                     entity_id: !input light
                   data:
                     color_temp_kelvin: >-
-                      {% if state_attr(var_light, "color_temp_kelvin") + 75 > 4000 %}
+                      {% if state_attr(var_light, "color_temp_kelvin") + 200 > 4000 %}
                         {{ 4000 }}
                       {% else %}
-                        {{ state_attr(var_light, "color_temp_kelvin") + 75 }}
+                        {{ state_attr(var_light, "color_temp_kelvin") + 200 }}
                       {% endif %}
                     transition: "{{ (var_speed / 1000)|float }}"
                 - delay:
@@ -199,10 +199,10 @@ action:
               entity_id: !input light
             data:
               color_temp_kelvin: >-
-                {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2200 %}
+                {% if state_attr(var_light, "color_temp_kelvin") - 200 < 2200 %}
                   {{ 2200 }}
                 {% else %}
-                  {{ state_attr(var_light, "color_temp_kelvin") - 75 }}
+                  {{ state_attr(var_light, "color_temp_kelvin") - 200 }}
                 {% endif %}
               transition: "{{ (var_speed / 1000)|float }}"
 
@@ -221,10 +221,10 @@ action:
                     entity_id: !input light
                   data:
                     color_temp_kelvin: >-
-                      {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2200 %}
+                      {% if state_attr(var_light, "color_temp_kelvin") - 200 < 2200 %}
                         {{ 2200 }}
                       {% else %}
-                        {{ state_attr(var_light, "color_temp_kelvin") - 75 }}
+                        {{ state_attr(var_light, "color_temp_kelvin") - 200 }}
                       {% endif %}
                     transition: "{{ (var_speed / 1000)|float }}"
                 - delay:

@@ -155,7 +155,7 @@ action:
             target:
               entity_id: !input light
             data:
-              color_temp: >-
+              color_temp_kelvin: >-
                 {% if state_attr(var_light, "color_temp_kelvin") + 75 < 4000 %}
                   {{ 6500 }}
                 {% else %}
@@ -177,7 +177,7 @@ action:
                   target:
                     entity_id: !input light
                   data:
-                    color_temp: >-
+                    color_temp_kelvin: >-
                       {% if state_attr(var_light, "color_temp_kelvin") + 75 < 4000 %}
                         {{ 6500 }}
                       {% else %}
@@ -198,7 +198,7 @@ action:
             target:
               entity_id: !input light
             data:
-              color_temp: >-
+              color_temp_kelvin: >-
                 {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2200 %}
                   {{ 2000 }}
                 {% else %}
@@ -220,7 +220,7 @@ action:
                   target:
                     entity_id: !input light
                   data:
-                    color_temp: >-
+                    color_temp_kelvin: >-
                       {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2200 %}
                         {{ 2000 }}
                       {% else %}

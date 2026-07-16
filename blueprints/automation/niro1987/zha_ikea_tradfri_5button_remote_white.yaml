@@ -84,7 +84,7 @@ action:
               entity_id: !input light
             data:
               brightness: 254
-              color_temp: 400
+              color_temp_kelvin: 2800
 
       # Short-Press on the dim-up button.
       - conditions:
@@ -156,7 +156,7 @@ action:
               entity_id: !input light
             data:
               color_temp: >-
-                {% if state_attr(var_light, "color_temp_kelvin") + 75 < 6500 %}
+                {% if state_attr(var_light, "color_temp_kelvin") + 75 < 4000 %}
                   {{ 6500 }}
                 {% else %}
                   {{ state_attr(var_light, "color_temp_kelvin") + 75 }}
@@ -178,7 +178,7 @@ action:
                     entity_id: !input light
                   data:
                     color_temp: >-
-                      {% if state_attr(var_light, "color_temp_kelvin") + 75 < 6500 %}
+                      {% if state_attr(var_light, "color_temp_kelvin") + 75 < 4000 %}
                         {{ 6500 }}
                       {% else %}
                         {{ state_attr(var_light, "color_temp_kelvin") + 75 }}
@@ -199,7 +199,7 @@ action:
               entity_id: !input light
             data:
               color_temp: >-
-                {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2000 %}
+                {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2200 %}
                   {{ 2000 }}
                 {% else %}
                   {{ state_attr(var_light, "color_temp_kelvin") - 75 }}
@@ -221,7 +221,7 @@ action:
                     entity_id: !input light
                   data:
                     color_temp: >-
-                      {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2000 %}
+                      {% if state_attr(var_light, "color_temp_kelvin") - 75 < 2200 %}
                         {{ 2000 }}
                       {% else %}
                         {{ state_attr(var_light, "color_temp_kelvin") - 75 }}
